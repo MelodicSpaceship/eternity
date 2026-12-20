@@ -210,7 +210,13 @@ void MN_DoomNewGame()
     if(GameModeInfo->numEpisodes < 4)
         menu_episode.menuitems[3].type = it_end;
 
-    MN_StartMenu(&menu_episode);
+    // in chex quest, use 1 episode and skip to new game menu
+    if(GameModeInfo->missionInfo->id == pack_chex) {
+        menu_episode.menuitems[1].type = it_end;
+        MN_StartMenu(&menu_newgame);
+    } else {
+        MN_StartMenu(&menu_episode);
+    }
 }
 
 //

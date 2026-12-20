@@ -1,11 +1,6 @@
 stdinclude("root.edf")
 setdialect("Alfheim");
 
-gameproperties
-{
-	flags.add "GREENFLASH"
-}
-
 thingtype FlemoidusCommonus : Zombieman
 {
   doomednum   3004

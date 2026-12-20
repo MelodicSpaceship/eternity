@@ -514,6 +514,25 @@ static finaledata_t HereticFinale =
     HereticFinaleRules
 };
 
+// Chex Quest
+
+static finalerule_t ChexFinaleRules[] = {
+    {  1,  5, "BGFLATE1", "E1TEXT", FINALE_DOOM_CREDITS, false, false, true  },
+    {  2,  5, "BGFLATE2", "E2TEXT", FINALE_DOOM_DEIMOS,  false, false, true  },
+    {  3,  5, "BGFLATE3", "E3TEXT", FINALE_DOOM_BUNNY,   false, false, true  },
+    {  4,  5, "BGFLATE4", "E4TEXT", FINALE_DOOM_MARINE,  false, false, true  },
+    { -1,  5, "BGFLATE1", "E1TEXT", FINALE_DOOM_CREDITS, false, false, true  }, // ExM5 default
+    { -1, -1, "BGFLATE1", nullptr,  FINALE_TEXT,         false, false, false }, // other default
+    { -2 }
+};
+
+static finaledata_t ChexFinale =
+{
+   mus_victor,
+   false,
+   ChexFinaleRules
+};
+
 // Unknown gamemode
 
 static finalerule_t UnknownFinaleRules[] = {
@@ -1005,13 +1024,13 @@ static missioninfo_t gmChex = {
     "chex",          // gamePathName
     nullptr,         // sameLevels
 
-    0,               // addGMIFlags
+    GIF_GREENFLASH,  // addGMIFlags
     0,               // remGMIFlags
     VNAME_CHEX,     // versionNameOR
     BANNER_CHEX,     // startupBannerOR
     0,               // numEpisodesOR
     &gi_path_chex,   // iwadPathOR
-    nullptr,         // finaleDataOR
+    &ChexFinale,      // finaleDataOR
     DOOMMENUBACK,    // menuBackgroundOR
     DOOMCREDITBK,    // creditBackgroundOR
 };
